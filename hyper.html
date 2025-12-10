@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>YouTube Clone Layout (Single File)</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f9f9f9; 
+            color: #030303;
+        }
+
+        /* --- Header Styling --- */
+        .header {
+            display: flex; 
+            justify-content: space-between; 
+             align-items: center; 
+            height: 56px;
+            padding: 0 24px;
+            background-color: #ffffff; 
+            border-bottom: 1px solid #e5e5e5;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100; 
+        }
+
+        /* Left Section */
+        .header-left {
+            display: flex;
+            align-items: center;
+        }
+
+        .menu-icon {
+            font-size: 24px;
+            cursor: pointer;
+            margin-right: 20px;
+            padding: 8px;
+        }
+
+        .logo {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: #ff0000; 
+        }
+
+        /* Center Section: Search Bar */
+        .header-center {
+            display: flex;
+            flex-grow: 1; 
+            max-width: 650px; 
+            margin: 0 40px;
+        }
+
+        .search-input {
+            flex-grow: 1;
+            padding: 10px 15px;
+            border: 1px solid #ccc;
+            border-right: none;
+            border-radius: 20px 0 0 20px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .search-button {
+            background-color: #f8f8f8;
+            border: 1px solid #ccc;
+            padding: 10px 20px;
+            border-radius: 0 20px 20px 0; 
+            cursor: pointer;
+        }
+
+        .search-button:hover {
+            background-color: #ebebeb;
+        }
+
+        /* Right Section */
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px; 
+        }
+
+        .icon {
+            font-size: 20px;
+            cursor: pointer;
+        }
+
+        .profile-avatar {
+            width: 32px;
+            height: 32px;
+            background-color: #007bff;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* --- Main Content Layout (Sidebar and Content) --- */
+        .main-container {
+            display: flex;
+            margin-top: 56px;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: 240px; 
+            background-color: #ffffff;
+            padding-top: 10px;
+            
+            position: fixed;
+            top: 56px; 
+            left: 0;
+            bottom: 0;
+            overflow-y: auto; 
+            border-right: 1px solid #e5e5e5;
+        }
+
+        .sidebar-item {
+            display: block;
+            padding: 10px 24px;
+            text-decoration: none;
+            color: #030303;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+
+        .sidebar-item:hover {
+            background-color: #f0f0f0;
+        }
+
+        .sidebar-item.active {
+            background-color: #e5e5e5;
+            font-weight: bold;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background-color: #e5e5e5;
+            margin: 10px 0;
+        }
+
+        /* Content Styling */
+        .content {
+            margin-left: 240px;
+            flex-grow: 1;
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="header-left">
+            <div class="menu-icon">&#9776;</div>
+            <div class="logo">YouTube**Clone**</div>
+        </div>
+
+        <div class="header-center">
+            <input type="text" placeholder="Search" class="search-input">
+            <button class="search-button">🔍</button>
+        </div>
+
+        <div class="header-right">
+            <div class="icon">🔔</div>
+            <div class="icon">➕</div>
+            <div class="profile-avatar">P</div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <nav class="sidebar">
+            <a href="#" class="sidebar-item active">🏠 Home</a>
+            <a href="#" class="sidebar-item">🔥 Trending</a>
+            <a href="#" class="sidebar-item">🎵 Music</a>
+            <a href="#" class="sidebar-item">💻 Subscriptions</a>
+            <hr>
+            <a href="#" class="sidebar-item">⚙️ Settings</a>
+            <a href="#" class="sidebar-item">❓ Help</a>
+        </nav>
+
+        <main class="content">
+            <h1>Video Content Area</h1>
+            <p>This is where the video thumbnails would appear.</p>
+        </main>
+    </div>
+
+</body>
+</html>
